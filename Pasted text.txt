@@ -1,0 +1,391 @@
+import React, { useState } from 'react';
+import { 
+  ChevronRight, 
+  ChevronLeft, 
+  Sparkles, 
+  Target, 
+  Layout, 
+  Zap, 
+  Globe, 
+  Trophy, 
+  Smartphone, 
+  ArrowRight, 
+  CheckCircle2, 
+  Link, 
+  Puzzle, 
+  GitBranch, 
+  FileText, 
+  BarChart3, 
+  Play, 
+  Mail, 
+  MousePointer2,
+  Cpu, 
+  Users, 
+  MessageCircle, 
+  X, 
+  Check, 
+  TrendingDown, 
+  Shield,
+  UserCircle, 
+  Building2, 
+  Infinity, 
+  ExternalLink
+} from 'lucide-react';
+
+// --- CONFIGURACIÓN DE MARCA (Colores del manual oficial) ---
+const BRAND = {
+  blue1: '#002739',
+  blue2: '#82d3f1',
+  magenta: '#ed466f',
+  orange1: '#ef5041',
+  orange2: '#f37b4f',
+  orange3: '#f9a54b',
+  gradient: 'linear-gradient(135deg, #ed466f 0%, #f9a54b 100%)'
+};
+
+// --- LOGO SVG OFICIAL ---
+const Logo = ({ className = "w-16 h-16", color = "white" }) => (
+  <svg viewBox="0 0 100 100" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="45" stroke={color} strokeWidth="2" opacity="0.2" />
+    <circle cx="20" cy="50" r="5" fill={BRAND.magenta} />
+    <circle cx="80" cy="80" r="4" fill={BRAND.orange3} />
+    <path d="M40 35V65L65 50L40 35Z" fill="url(#logoGradient)" stroke={color} strokeWidth="1" strokeLinejoin="round" />
+    <defs>
+      <linearGradient id="logoGradient" x1="40" y1="35" x2="65" y2="65" gradientUnits="userSpaceOnUse">
+        <stop stopColor={BRAND.magenta} />
+        <stop offset="1" stopColor={BRAND.orange3} />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+const App = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [lang, setLang] = useState('es');
+
+  // --- DICCIONARIO MULTIIDIOMA ---
+  const content = {
+    es: {
+      hero: { title: 'Playlabi', subtitle: 'Aprendizaje interactivo de alto impacto potenciado por IA pedagógica', description: 'La Plataforma de Aprendizaje Interactivo diseñada para transformar contenidos pasivos en metodologías activas.' },
+      problem: { title: 'El Costo Oculto de la Educación Pasiva', p1: 'Contenido Inerte', t1: 'Los formatos estáticos generan desconexión profunda y una experiencia monótona.', p2: 'Crisis de Finalización', t2: 'El desinterés desploma la terminación de cursos, impactando el ROI.', p3: 'Fricción Tecnológica', t3: 'Múltiples herramientas inconexas generan ineficiencia operativa.', p4: 'Producción Inescalable', t4: 'Crear contenido interactivo manualmente consume presupuestos altos.' },
+      solution: { title: 'La Solución: Playlabi', desc: 'Crea experiencias interactivas con IA, integrables en cualquier LMS o entorno educativo actual.', f1: 'IA Generativa', d1: 'Acelera la producción x10.', f2: 'Gamificación', d2: 'Mecánicas para retener.', f3: 'Simulaciones', d3: 'Aprender haciendo.' },
+      modes: { title: 'Se adapta a tu modelo educativo', b1: { u: 'Profesores y creadores', t: 'Compartición Directa', d: 'Crea contenido interactivo y compártelo al instante vía link o QR.' }, b2: { u: 'Instituciones con LMS', t: 'Integración en LMS', d: 'Integra actividades interactivas en tu plataforma actual vía URL o embed.' }, b3: { u: 'Academias completas', t: 'Academia Completa', d: 'Lanza tu propia plataforma interactiva y gestiona alumnos en un solo lugar.' } },
+      toolkit: { title: 'Ecosistema de Contenido de Alto Impacto', i1: 'Video Interactivo', i2: 'Smart Flashcards', i3: 'Mapas Visuales', i4: 'Micro-Learning', i5: 'Docs Inmersivos', i6: 'Quizzes Formativos', i7: 'Simulaciones', i8: 'Desafíos Gamificados' },
+      aiStudio: { title: 'Studio IA', subtitle: 'Reduce el tiempo de creación de contenido y acelera el diseño instruccional.', c1: 'Generación de quizzes automáticos', c2: 'Creación de simulaciones y actividades', c3: 'Resúmenes y estructuración de contenidos', c4: 'Guiones instruccionales y storytelling', c5: 'Diseño de rutas de aprendizaje', plus: 'y mucho más...' },
+      consolidation: { title: 'Consolida tu Toolkit, reduce costos', subtitle: 'Contratar herramientas por separado es costoso e ineficiente.', sideTitle: 'ECOSISTEMA PLAYLABI', sideBox: 'Una Sola Plataforma', sideDesc: 'Analítica unificada y diseño coherente', saving: 'Hasta 60% ahorro', savingSub: 'en licencias y tiempo de producción', items: ['Software de Quizzes', 'Herramientas de Autoría', 'Simuladores Externos', 'Gestores de Gamificación', 'Plataformas de IA', 'Analítica de Datos'] },
+      pricing: { title: 'Confira nuestros planes', subtitle: 'Escalabilidad que acompaña tu crecimiento educativo.', include: 'Incluye', btn: 'Adquirir', labels: { part: 'Participantes*', prod: 'Productor', cont: 'Contenidos', trail: 'Rutas', tour: 'Torneo', quiz: 'Quizzes' }, unlimited: '¡Participantes externos ILIMITADOS!', unlimitedDesc: 'Si usas URL o Embed en tu propio sitio, no pagas por participante adicional.', note: '*Participantes se refiere solo a personas alojadas dentro de la plataforma Playlabi.' },
+      benefits: { title: 'Beneficios que Impactan', s1: 'Participación', s2: 'Tiempo de Creación', s3: 'Retención Final' },
+      cta: { title: '¿Listo para transformar el aprendizaje?', btn: 'Solicitar Demo Personalizada', contact: 'playlabi@vivesanobrasil.org', phone: '+55 96 0276-582' },
+      footer: 'Propuesta Comercial 2026'
+    },
+    en: {
+      hero: { title: 'Playlabi', subtitle: 'High-impact interactive learning powered by pedagogical AI', description: 'The Interactive Learning Platform built to transform passive content into active methodologies.' },
+      problem: { title: 'The Hidden Cost of Passive Learning', p1: 'Inert Content', t1: 'Static formats drive deep disconnection and a monotonous experience.', p2: 'Completion Crisis', t2: 'Lack of interest plummets completion rates, impacting ROI.', p3: 'Tech Friction', t3: 'Multiple disconnected tools create operational inefficiency.', p4: 'Unscalable Production', t4: 'Creating interactive content manually drains high budgets.' },
+      solution: { title: 'The Solution: Playlabi', desc: 'Create interactive experiences with AI, integrable with any LMS or current learning ecosystem.', f1: 'Generative AI', d1: 'Accelerate production x10.', f2: 'Gamification', d2: 'Mechanics to retain.', f3: 'Simulations', d3: 'Learning by doing.' },
+      modes: { title: 'Adapts to your educational model', b1: { u: 'Teachers & Creators', t: 'Direct Sharing', d: 'Create interactive content and share it instantly via link or QR.' }, b2: { u: 'Institutions with LMS', t: 'LMS Integration', d: 'Embed interactive activities into your current platform via URL or embed.' }, b3: { u: 'Full Academies', t: 'Standalone Academy', d: 'Launch your own interactive platform and manage students in one place.' } },
+      toolkit: { title: 'High-Engagement Content Ecosystem', i1: 'Interactive Video', i2: 'Smart Flashcards', i3: 'Visual Maps', i4: 'Micro-Learning', i5: 'Immersive Docs', i6: 'Formative Quizzes', i7: 'Simulations', i8: 'Gamified Challenges' },
+      aiStudio: { title: 'AI Studio', subtitle: 'Reduce content creation time and accelerate instructional design.', c1: 'Automated quiz generation', c2: 'Simulation and activity creation', c3: 'Content summary and structuring', c4: 'Instructional scripts and storytelling', c5: 'Learning path design', plus: 'and much more...' },
+      consolidation: { title: 'Consolidate Toolkit, Save Costs', subtitle: 'Hiring separate tools is expensive and inefficient.', sideTitle: 'PLAYLABI ECOSYSTEM', sideBox: 'Single Platform', sideDesc: 'Unified analytics and coherent design', saving: 'Up to 60% savings', savingSub: 'in licenses and production time', items: ['Quiz Software', 'Authoring Tools', 'External Simulators', 'Gamification Managers', 'AI Platforms', 'Data Analytics'] },
+      pricing: { title: 'Check out our plans', subtitle: 'Scalability that matches your educational growth.', include: 'Includes', btn: 'Acquire', labels: { part: 'Participants*', prod: 'Producer', cont: 'Contents', trail: 'Trails', tour: 'Tournament', quiz: 'Quizzes' }, unlimited: 'UNLIMITED external participants!', unlimitedDesc: 'Using URL or Embed on your own site means zero cost for additional participants.', note: '*Participants refers only to people hosted directly on the Playlabi platform.' },
+      benefits: { title: 'Impactful Benefits', s1: 'Engagement', s2: 'Creation Time', s3: 'Retention' },
+      cta: { title: 'Ready to transform learning?', btn: 'Request Personalized Demo', contact: 'playlabi@vivesanobrasil.org', phone: '+55 96 0276-582' },
+      footer: 'Business Proposal 2026'
+    },
+    pt: {
+      hero: { title: 'Playlabi', subtitle: 'Aprendizagem interativa de alto impacto potencializada por IA pedagógica', description: 'A Plataforma de Aprendizagem Interativa projetada para transformar conteúdos passivos em metodologías ativas.' },
+      problem: { title: 'O Custo Oculto da Educação Passiva', p1: 'Conteúdo Inerte', t1: 'Formatos estáticos geram desconexão profunda e uma experiencia monótona.', p2: 'Crise de Conclusão', t2: 'O desinteresse derruba a conclusão de cursos, impactando o ROI.', p3: 'Fricção Tecnológica', t3: 'Múltiplas ferramentas desconectadas geram ineficiência operacional.', p4: 'Produção Inescalável', t4: 'Criar conteúdo interativo manualmente consome orçamentos altos.' },
+      solution: { title: 'A Solução: Playlabi', desc: 'Crie experiências interativas com IA, integráveis em qualquer LMS o ecossistema educacional atual.', f1: 'IA Generativa', d1: 'Acelere a produção em 10x.', f2: 'Gamificação', d2: 'Mecânicas para reter.', f3: 'Simulações', d3: 'Aprender fazendo.' },
+      modes: { title: 'Adapta-se ao seu modelo educacional', b1: { u: 'Professores e criadores', t: 'Compartilhamento Direto', d: 'Crie conteúdo interativo e compartilhe instantaneamente via link ou QR.' }, b2: { u: 'Instituições com LMS', t: 'Integração em LMS', d: 'Integre atividades interativas na sua plataforma atual via URL ou embed.' }, b3: { u: 'Academias completas', t: 'Academia Completa', d: 'Lance sua própria plataforma interativa e gira alunos em um só lugar.' } },
+      toolkit: { title: 'Ecossistema de Conteúdo de Alto Impacto', i1: 'Vídeo Interativo', i2: 'Smart Flashcards', i3: 'Mapas Visuais', i4: 'Micro-Learning', i5: 'Docs Imersivos', i6: 'Quizzes Formativos', i7: 'Simulações', i8: 'Desafios Gamificados' },
+      aiStudio: { title: 'Studio IA', subtitle: 'Reduza o tempo de creación de contenido e acelere o design instrucional.', c1: 'Geração de quizzes automáticos', c2: 'Criação de simulações e atividades', c3: 'Resumos e estruturação de conteúdos', c4: 'Roteiros instrucionais e storytelling', c5: 'Design de trilhas de aprendizagem', plus: 'e muito mais...' },
+      consolidation: { title: 'Consolide seu Toolkit, poupe custos', subtitle: 'Contratar ferramentas separadas é caro e ineficiente.', sideTitle: 'ECOSSISTEMA PLAYLABI', sideBox: 'Plataforma Única', sideDesc: 'Analítica unificada e design coerente', saving: 'Até 60% de economia', savingSub: 'em licenças e tempo de produção', items: ['Software de Quizzes', 'Ferramentas de Autoria', 'Simuladores Externos', 'Gestores de Gamificação', 'Plataformas de IA', 'Análise de Dados'] },
+      pricing: { title: 'Confira nossos planos', subtitle: 'Escalabilidade que acompanha seu crescimento educacional.', include: 'Inclui', btn: 'Adquirir', labels: { part: 'Participantes*', prod: 'Produtor', cont: 'Conteúdos', trail: 'Trilhas', tour: 'Torneio', quiz: 'Quizzes' }, unlimited: 'Participantes externos ILIMITADOS!', unlimitedDesc: 'Se usar URL ou Embed no seu próprio site, não paga por participante adicional.', note: '*Participantes refere-se apenas a pessoas hospedadas na plataforma Playlabi.' },
+      benefits: { title: 'Benefícios que Impactam', s1: 'Engajamento', s2: 'Tempo de Criação', s3: 'Retenção' },
+      cta: { title: 'Pronto para transformar a aprendizagem?', btn: 'Solicitar Demo Personalizada', contact: 'playlabi@vivesanobrasil.org', phone: '+55 96 0276-582' },
+      footer: 'Proposta Comercial 2026'
+    }
+  };
+
+  const t = content[lang] || content['es'];
+
+  // --- ESTRUCTURA DE LÁMINAS ---
+  const slides = [
+    { id: 1, type: 'hero', title: t.hero.title, subtitle: t.hero.subtitle, description: t.hero.description },
+    { id: 2, type: 'problem', title: t.problem.title, points: [{ label: t.problem.p1, text: t.problem.t1 }, { label: t.problem.p2, text: t.problem.t2 }, { label: t.problem.p3, text: t.problem.t3 }, { label: t.problem.p4, text: t.problem.t4 }], icon: <Target className="w-12 h-12" style={{ color: BRAND.magenta }} /> },
+    { id: 3, type: 'solution', title: t.solution.title, description: t.solution.desc, features: [{ title: t.solution.f1, desc: t.solution.d1 }, { title: t.solution.f2, desc: t.solution.d2 }, { title: t.solution.f3, desc: t.solution.d3 }], icon: <Sparkles className="w-12 h-12" style={{ color: BRAND.blue2 }} /> },
+    { id: 4, type: 'modes_usage', title: t.modes.title, blocks: [
+        { u: t.modes.b1.u, t: t.modes.b1.t, d: t.modes.b1.d, icon: <Link size={32} /> },
+        { u: t.modes.b2.u, t: t.modes.b2.t, d: t.modes.b2.d, icon: <Puzzle size={32} /> },
+        { u: t.modes.b3.u, t: t.modes.b3.t, d: t.modes.b3.d, icon: <Globe size={32} /> }
+    ]},
+    { id: 5, type: 'features_grid', title: t.toolkit.title, items: [
+        { icon: <Play size={24} />, title: t.toolkit.i1 }, { icon: <Zap size={24} />, title: t.toolkit.i2 }, { icon: <BarChart3 size={24} />, title: t.toolkit.i6 },
+        { icon: <Layout size={24} />, title: t.toolkit.i3 }, { icon: <Smartphone size={24} />, title: t.toolkit.i4 }, { icon: <FileText size={24} />, title: t.toolkit.i5 },
+        { icon: <GitBranch size={24} />, title: t.toolkit.i7 }, { icon: <Trophy size={24} />, title: t.toolkit.i8 }
+    ]},
+    { id: 6, type: 'ai_focus', title: t.aiStudio.title, subtitle: t.aiStudio.subtitle, capabilities: [t.aiStudio.c1, t.aiStudio.c2, t.aiStudio.c3, t.aiStudio.c4, t.aiStudio.c5, t.aiStudio.plus] },
+    { id: 7, type: 'consolidation', title: t.consolidation.title, subtitle: t.consolidation.subtitle, items: t.consolidation.items },
+    { id: 8, type: 'pricing_table', title: t.pricing.title, subtitle: t.pricing.subtitle },
+    { id: 9, type: 'benefits', title: t.benefits.title, stats: [{ val: '+40%', label: t.benefits.s1 }, { val: '-70%', label: t.benefits.s2 }, { val: '+25%', label: t.benefits.s3 }] },
+    { id: 10, type: 'cta', title: t.cta.title, cta: t.cta.btn, contact: t.cta.contact, phone: t.cta.phone }
+  ];
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+
+  const renderSlide = (slide) => {
+    switch (slide.type) {
+      case 'hero':
+        return (
+          <div className="flex flex-col items-center justify-center h-full text-center space-y-6 animate-fade-in px-8">
+            <Logo className="w-24 h-24 mb-4" />
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tighter" style={{ color: 'white' }}>{slide.title}</h1>
+            <p className="text-xl md:text-3xl font-medium max-w-4xl" style={{ color: BRAND.blue2 }}>{slide.subtitle}</p>
+            <div className="h-1.5 w-32 rounded-full my-4" style={{ background: BRAND.gradient }}></div>
+            <p className="text-lg md:text-xl max-w-2xl text-slate-300 leading-relaxed font-light">{slide.description}</p>
+          </div>
+        );
+      case 'problem':
+        return (
+          <div className="h-full flex flex-col justify-center space-y-8 px-12 text-slate-900">
+            <div className="flex items-center gap-4">{slide.icon}<h2 className="text-4xl font-bold" style={{ color: BRAND.blue1 }}>{slide.title}</h2></div>
+            <div className="grid grid-cols-2 gap-8">
+              {slide.points.map((p, i) => (
+                <div key={i} className="p-6 bg-white rounded-3xl shadow-sm border-2 border-slate-50 flex flex-col space-y-2 group hover:border-teal-100 transition-all">
+                  <span className="font-bold uppercase text-xs tracking-widest" style={{ color: BRAND.magenta }}>{p.label}</span>
+                  <p className="text-lg text-slate-600 font-medium leading-snug">{p.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'solution':
+        return (
+          <div className="h-full flex flex-col justify-center space-y-10 px-12 text-slate-900">
+            <div className="flex items-center gap-4">{slide.icon}<h2 className="text-4xl font-bold" style={{ color: BRAND.blue1 }}>{slide.title}</h2></div>
+            <p className="text-2xl text-slate-600 max-w-3xl leading-relaxed font-medium">{slide.description}</p>
+            <div className="grid grid-cols-3 gap-6">
+              {slide.features.map((f, i) => (
+                <div key={i} className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-xl transition-all">
+                  <h3 className="text-xl font-bold mb-2" style={{ color: BRAND.magenta }}>{f.title}</h3>
+                  <p className="text-slate-500">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'modes_usage':
+        return (
+          <div className="h-full flex flex-col justify-center space-y-10 px-12 text-slate-900">
+            <h2 className="text-4xl font-bold text-center" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+            <div className="grid grid-cols-3 gap-6">
+              {slide.blocks.map((b, i) => (
+                <div key={i} className="p-8 bg-white rounded-[2.5rem] shadow-lg border border-slate-50 hover:shadow-2xl transition-all group relative flex flex-col">
+                  <span className="text-[10px] font-bold uppercase tracking-widest mb-4" style={{ color: BRAND.orange1 }}>Para: {b.u}</span>
+                  <div className="w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center text-white mb-6 transition-transform group-hover:scale-110" style={{ background: BRAND.gradient }}>{b.icon}</div>
+                  <h3 className="text-2xl font-bold mb-3" style={{ color: BRAND.blue1 }}>{b.t}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed">{b.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'features_grid':
+        return (
+          <div className="h-full flex flex-col justify-center space-y-8 px-12 text-slate-900">
+            <h2 className="text-4xl font-bold text-center mb-4" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+            <div className="grid grid-cols-4 gap-4">
+              {slide.items.map((item, i) => (
+                <div key={i} className="flex flex-col items-center gap-4 p-6 bg-slate-50 rounded-3xl hover:bg-white hover:shadow-xl transition-all group text-center border-2 border-transparent hover:border-blue-50">
+                  <div className="p-4 bg-white rounded-2xl shadow-sm group-hover:scale-110 transition-transform" style={{ color: BRAND.magenta }}>{item.icon}</div>
+                  <span className="font-bold text-base text-slate-700 leading-tight">{item.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'ai_focus':
+        return (
+          <div className="h-full flex items-center gap-12 px-12 text-slate-900">
+            <div className="w-1/2 space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-white" style={{ background: BRAND.gradient }}>
+                <Sparkles size={14} /> STUDIO IA
+              </div>
+              <h2 className="text-6xl font-bold leading-tight" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+              <p className="text-xl text-slate-500 leading-relaxed font-medium">{slide.subtitle}</p>
+              <ul className="space-y-3">
+                {slide.capabilities.map((c, i) => (
+                  <li key={i} className="flex items-center gap-3 text-lg text-slate-600">
+                    <CheckCircle2 style={{ color: BRAND.magenta }} size={24} />
+                    <span className={i === slide.capabilities.length - 1 ? "font-bold italic text-slate-400" : ""}>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="w-1/2 bg-slate-50 rounded-[3rem] h-[450px] flex items-center justify-center p-12 border-4 border-white shadow-xl relative overflow-hidden">
+               <div className="absolute inset-0 opacity-5" style={{ background: BRAND.gradient }}></div>
+               <div className="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md relative z-10 border border-slate-50">
+                  <div className="flex items-center gap-2 mb-6"><Cpu style={{ color: BRAND.magenta }} /><div className="h-4 bg-slate-100 rounded-full w-2/3"></div></div>
+                  <div className="h-12 rounded-xl border-2 flex items-center px-4 mb-4" style={{ borderColor: BRAND.blue2, backgroundColor: '#f0faff' }}>
+                    <span className="text-xs font-mono italic" style={{ color: BRAND.blue1 }}>{lang === 'es' ? 'Optimizando diseño...' : 'Optimizing design...'}</span>
+                  </div>
+                  <div className="space-y-3"><div className="h-2 bg-slate-50 rounded-full w-full"></div><div className="h-2 bg-slate-50 rounded-full w-5/6"></div></div>
+               </div>
+            </div>
+          </div>
+        );
+      case 'consolidation':
+        return (
+          <div className="h-full flex flex-col justify-center px-12 space-y-10 text-slate-900">
+             <div className="text-center space-y-4">
+                <h2 className="text-5xl font-bold" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+                <p className="text-xl text-slate-400">{slide.subtitle}</p>
+             </div>
+             <div className="flex gap-8 items-center">
+                <div className="w-1/2 bg-red-50 rounded-[2.5rem] p-8 border-2 border-red-100">
+                   <div className="flex items-center gap-2 text-red-500 font-bold mb-6 uppercase text-xs tracking-widest"><X size={16}/> Mercado Fragmentado</div>
+                   <div className="grid grid-cols-2 gap-4">
+                      {slide.items.map((item, i) => (
+                        <div key={i} className="flex items-center gap-2 p-3 bg-white/50 rounded-xl text-slate-500 line-through text-sm">
+                           <TrendingDown size={14} className="text-red-300"/> {item}
+                        </div>
+                      ))}
+                   </div>
+                </div>
+                <div className="flex-grow flex justify-center"><ArrowRight size={48} className="text-slate-200" /></div>
+                <div className="w-1/2 bg-white rounded-[2.5rem] p-8 border-4 border-slate-50 shadow-2xl relative overflow-hidden text-center">
+                   <div className="flex items-center justify-center gap-2 text-blue-600 font-bold mb-8 uppercase text-xs tracking-widest"><Check size={16}/> {t.consolidation.sideTitle}</div>
+                   <div className="bg-slate-50 p-6 rounded-3xl inline-flex flex-col items-center mb-8 border border-slate-100">
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center text-white mb-4" style={{ background: BRAND.gradient }}><Logo className="w-8 h-8"/></div>
+                      <p className="font-bold text-slate-800 text-xl">{t.consolidation.sideBox}</p>
+                      <p className="text-xs text-slate-400">{t.consolidation.sideDesc}</p>
+                   </div>
+                   <p className="text-5xl font-black mb-2" style={{ color: BRAND.magenta }}>{t.consolidation.saving}</p>
+                   <p className="text-sm text-slate-500 font-medium">{t.consolidation.savingSub}</p>
+                </div>
+             </div>
+          </div>
+        );
+      case 'pricing_table':
+        const tiers = [
+          { name: 'Creator', price: '$29', period: 'monthly', features: [`100 ${t.pricing.labels.part}`, `1 ${t.pricing.labels.prod}`, `25 ${t.pricing.labels.cont}`, `3 ${t.pricing.labels.trail}`, `1 ${t.pricing.labels.tour}`, `4 ${t.pricing.labels.quiz}`], accent: BRAND.blue2 },
+          { name: 'Pro', price: '$79', period: 'monthly', features: [`500 ${t.pricing.labels.part}`, `3 ${t.pricing.labels.prod}`, `50 ${t.pricing.labels.cont}`, `25 ${t.pricing.labels.trail}`, `10 ${t.pricing.labels.tour}`, `10 ${t.pricing.labels.quiz}`], accent: BRAND.orange2 },
+          { name: 'Full', price: '$199', period: 'monthly', features: [`1000 ${t.pricing.labels.part}`, `10 ${t.pricing.labels.prod}`, `500 ${t.pricing.labels.cont}`, `100 ${t.pricing.labels.trail}`, `50 ${t.pricing.labels.tour}`, `50 ${t.pricing.labels.quiz}`], accent: BRAND.magenta, popular: true },
+          { name: 'Full', price: '$1,990', period: 'annual', features: [`1250 ${t.pricing.labels.part}`, `10 ${t.pricing.labels.prod}`, `500 ${t.pricing.labels.cont}`, `100 ${t.pricing.labels.trail}`, `50 ${t.pricing.labels.tour}`, `50 ${t.pricing.labels.quiz}`], accent: BRAND.blue1 }
+        ];
+        return (
+          <div className="h-full flex flex-col justify-center px-8 space-y-4 text-slate-900">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+            </div>
+            
+            <div className="grid grid-cols-4 gap-3">
+              {tiers.map((tier, i) => (
+                <div key={i} className={`p-4 rounded-[2rem] flex flex-col border transition-all ${tier.popular ? 'bg-white shadow-2xl scale-105 border-magenta-100 z-10' : 'bg-slate-50 border-slate-100'}`}>
+                  <h3 className="text-lg font-black mb-0.5" style={{ color: BRAND.blue1 }}>{tier.name}</h3>
+                  <p className="text-[9px] text-slate-400 uppercase font-bold tracking-widest mb-3">({tier.period} billing)</p>
+                  <div className="mb-4">
+                    <span className="text-2xl font-black" style={{ color: BRAND.orange3 }}>{tier.price}</span>
+                  </div>
+                  <div className="flex-grow space-y-1.5 mb-4">
+                    <p className="text-[9px] font-bold text-slate-300 uppercase">{t.pricing.include}:</p>
+                    {tier.features.map((f, j) => (
+                      <div key={j} className="flex items-center gap-1.5 text-[10px] font-medium text-slate-600">
+                        <Check size={10} style={{ color: tier.accent }} /> {f}
+                      </div>
+                    ))}
+                  </div>
+                  <button className="w-full py-2 rounded-xl font-bold text-[10px] text-white" style={{ background: BRAND.gradient }}>{t.pricing.btn}</button>
+                </div>
+              ))}
+            </div>
+
+            {/* Sección de Escalabilidad integrada en la parte inferior */}
+            <div className="mt-2 bg-blue-50/50 border-2 border-blue-100 rounded-3xl p-5 flex items-center justify-between shadow-sm">
+                <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-blue-500 shadow-sm"><Infinity size={24} style={{ color: BRAND.blue2 }}/></div>
+                    <div>
+                        <p className="font-black text-sm uppercase tracking-wider" style={{ color: BRAND.blue1 }}>{t.pricing.unlimited}</p>
+                        <p className="text-xs text-slate-500">{t.pricing.unlimitedDesc}</p>
+                    </div>
+                </div>
+                <div className="text-right">
+                    <p className="text-[9px] text-slate-400 italic max-w-xs leading-tight">{t.pricing.note}</p>
+                </div>
+            </div>
+          </div>
+        );
+      case 'benefits':
+        return (
+          <div className="h-full flex flex-col justify-center px-12 space-y-8 text-center">
+            <h2 className="text-6xl font-bold" style={{ color: BRAND.blue1 }}>{slide.title}</h2>
+            <div className="flex justify-around items-center gap-4 pt-8">
+              {slide.stats.map((s, i) => (
+                <div key={i} className="text-center group flex-1">
+                  <div className="text-6xl md:text-8xl font-black mb-2 transition-transform group-hover:scale-110 leading-none" style={{ color: BRAND.magenta }}>{s.val}</div>
+                  <div className="text-lg md:text-xl text-slate-400 font-bold uppercase tracking-[0.2em]">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'cta':
+        return (
+          <div className="h-full flex flex-col items-center justify-center text-center space-y-8 text-white relative overflow-hidden" style={{ background: BRAND.blue1 }}>
+            <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[120px] opacity-20" style={{ background: BRAND.magenta }}></div>
+            <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-[120px] opacity-20" style={{ background: BRAND.orange3 }}></div>
+            <Logo className="w-24 h-24 mb-2" />
+            <div className="space-y-4">
+              <h2 className="text-5xl md:text-6xl font-bold max-w-4xl leading-tight">{slide.title}</h2>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-4 mt-6">
+                <div className="flex items-center gap-3 bg-white/10 px-6 py-3 rounded-2xl border border-white/20">
+                  <Mail size={24} style={{ color: BRAND.blue2 }} />
+                  <span className="font-medium text-lg tracking-tight">{slide.contact}</span>
+                </div>
+                <div className="flex items-center gap-3 bg-white/10 px-6 py-3 rounded-2xl border border-white/20">
+                  <MessageCircle size={24} className="text-green-400" />
+                  <span className="font-medium text-lg tracking-tight">{slide.phone}</span>
+                </div>
+              </div>
+            </div>
+            <button className="text-white font-black py-6 px-16 rounded-full text-2xl md:text-3xl transition-all transform hover:scale-105 shadow-[0_20px_50px_rgba(237,70,111,0.3)] flex items-center gap-4 mt-4" style={{ background: BRAND.gradient }}>
+              {slide.cta} <MousePointer2 size={28} />
+            </button>
+          </div>
+        );
+      default: return null;
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-screen bg-slate-100 p-4 sm:p-8 font-sans overflow-hidden relative">
+      {/* Selector de Idioma: Fuera de la lámina */}
+      <div className="absolute top-4 right-8 z-50 flex bg-white/80 backdrop-blur-md p-1 rounded-full border-2 border-slate-200 shadow-md">
+        {['es', 'en', 'pt'].map((l) => (
+          <button key={l} onClick={() => setLang(l)} className={`px-4 py-1.5 rounded-full text-[10px] font-black transition-all uppercase ${lang === l ? 'bg-[#002739] text-white shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}>{l}</button>
+        ))}
+      </div>
+
+      <div className={`relative flex-grow rounded-[3rem] shadow-[0_40px_100px_-20px_rgba(0,39,57,0.2)] overflow-hidden border-8 border-white transition-all duration-700 ${slides[currentSlide].id === 1 || slides[currentSlide].id === 10 ? '' : 'bg-white'}`} style={slides[currentSlide].id === 1 || slides[currentSlide].id === 10 ? { background: BRAND.blue1 } : {}}>
+        <div className={`h-full w-full`}>{renderSlide(slides[currentSlide])}</div>
+        <div className="absolute top-8 left-10 flex items-center gap-2 opacity-20">
+           <Play size={14} fill="currentColor" />
+           <span className="font-black tracking-widest uppercase text-[9px]">Playlabi Official</span>
+        </div>
+        <div className="absolute bottom-10 right-10 text-[10px] font-bold opacity-30 tracking-widest">{String(currentSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</div>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between px-8">
+        <div className="flex gap-4">
+          <button onClick={prevSlide} className="p-3 bg-white hover:bg-slate-100 text-slate-800 rounded-full shadow-lg border border-slate-100 transition-transform active:scale-90"><ChevronLeft size={24} /></button>
+          <button onClick={nextSlide} className="p-3 text-white rounded-full shadow-lg transition-all transform active:scale-90 hover:brightness-110" style={{ background: BRAND.gradient }}><ChevronRight size={24} /></button>
+        </div>
+        <div className="flex-grow mx-12 h-2.5 bg-slate-200 rounded-full overflow-hidden"><div className="h-full transition-all duration-700 ease-out rounded-full" style={{ width: `${((currentSlide + 1) / slides.length) * 100}%`, background: BRAND.gradient }}></div></div>
+        <div className="hidden sm:block"><span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.4em]">{t.footer}</span></div>
+      </div>
+      <style>{`@keyframes fade-in { from { opacity: 0; transform: scale(0.99) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } } .animate-fade-in { animation: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }`}</style>
+    </div>
+  );
+};
+
+export default App;
